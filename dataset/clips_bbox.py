@@ -180,7 +180,7 @@ def main():
         description="Crop clips to bounding box of signer using YOLOv8."
     )
     parser.add_argument(
-        "--index", type=int, default=0, help="Index of batch to process."
+        "--index", type=int, default=None, help="Index of batch to process."
     )
     parser.add_argument("--batch-size", type=int, default=50, help="Batch size.")
     parser.add_argument(
@@ -192,7 +192,7 @@ def main():
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("bbox_clips"),
+        default=Path("output/bbox_clips"),
         help="Directory to save cropped clips.",
     )
     parser.add_argument(
@@ -211,38 +211,46 @@ def main():
     args = parser.parse_args()
 
     files = load_file(args.files_list)
+    print(f"Loading {len(files)} files for bbox")
     batches = [
         files[i : i + args.batch_size] for i in range(0, len(files), args.batch_size)
     ]
+    if args.index is not None:
+        indices = [args.index]
 
-    if args.index >= len(batches):
-        print(f"Index {args.index} out of range (max {len(batches) - 1})")
-        return
+    else:
+        indices = [i for i, _ in enumerate(batches)]
 
-    batch = batches[args.index]
-    args.output_dir.mkdir(parents=True, exist_ok=True)
+    for index in indices:
+        print(index)
+        if index >= len(batches):
+            print(f"Index {index} out of range (max {len(batches) - 1})")
+            return
 
-    start_time = time.time()
+        batch = batches[index]
+        args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    for video_path in batch:
-        video_path = Path(video_path)
-        output_clip_path = args.output_dir / video_path.name
+        start_time = time.time()
 
-        if output_clip_path.exists():
-            print(f"Skipping {video_path} (already processed).")
-            continue
-        if args.problem_log.exists() and is_string_in_file(
-            args.problem_log, str(video_path)
-        ):
-            print(f"Skipping {video_path} (logged as problematic).")
-            continue
+        for video_path in batch:
+            video_path = Path(video_path)
+            output_clip_path = args.output_dir / video_path.name
 
-        print(f"Processing {video_path}...")
-        crop_clip(video_path, args.problem_log, output_clip_path, args.yolo_model)
+            if output_clip_path.exists():
+                print(f"Skipping {video_path} (already processed).")
+                continue
+            if args.problem_log.exists() and is_string_in_file(
+                args.problem_log, str(video_path)
+            ):
+                print(f"Skipping {video_path} (logged as problematic).")
+                continue
 
-    print(f"Finished batch {args.index} in {time.time() - start_time:.2f}s.")
-    if args.write_output_list:
-        dump_file_list(args.output_dir)
+            print(f"Processing {video_path}...")
+            crop_clip(video_path, args.problem_log, output_clip_path, args.yolo_model)
+
+        print(f"Finished batch {index} in {time.time() - start_time:.2f}s.")
+        if args.write_output_list:
+            dump_file_list(args.output_dir)
 
 
 if __name__ == "__main__":
