@@ -11,6 +11,8 @@ logger = logging.getLogger(__name__)
 def download_file(url: str, dest_path: Path) -> None:
     """Download a file from a URL to the destination path."""
     logger.info(f"Downloading {url} to {dest_path}")
+    if dest_path.is_file():
+        logger.info(f"{dest_path} already exists!")
     with requests.get(url, stream=True) as response:
         response.raise_for_status()
         with open(dest_path, "wb") as f:
@@ -41,6 +43,8 @@ def download_models(base_dir: Path = Path("models")) -> None:
     gdrive_folder_id = "1aOZEkENp2B-5sRq5F67dYsirnHwsFjKV"
     gdrive_output_dir = base_dir / "SHuBERT_ckpts"
     gdrive_output_dir.mkdir(exist_ok=True)
+
+    # check if the models are already there
 
     logger.info(f"Downloading Google Drive folder to {gdrive_output_dir}...")
     gdown.download_folder(
