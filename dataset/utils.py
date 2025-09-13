@@ -50,6 +50,20 @@ def dump_file_list(input_dir: Path, output_file: Path | None = None) -> None:
 
     if output_file is None:
         output_file = input_dir / f"{input_dir.name}.list.gz"
+    dump_precalculated_file_list(input_files_list, output_file)
+
+
+def dump_precalculated_file_list(
+    input_files_list: list[str], output_file: Path
+) -> None:
+    """
+    Given list of absolute file paths, write them as a pickled gzip list to output_file.
+
+    Args:
+        input_dir (Path): Directory to scan for files.
+        output_file (Path, optional): Output .list.gz file path.
+            Defaults to <input_dir>/<input_dir.name>.list.gz.
+    """
     output_file.parent.mkdir(parents=True, exist_ok=True)
 
     with gzip.open(output_file, "wb") as f:
