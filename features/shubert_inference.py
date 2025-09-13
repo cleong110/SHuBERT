@@ -109,7 +109,7 @@ def main() -> None:
     parser.add_argument(
         "--output_dir",
         type=Path,
-        default=Path("./shubert_features"),
+        default=Path("./output/shubert_features"),
         help="Directory to save features",
     )
     parser.add_argument(
@@ -123,9 +123,9 @@ def main() -> None:
     if args.csv_path is None:
         print("No CSV provided, building file list from feature directories...")
 
-        face_paths = list(Path("dinov2_face_embeddings").glob("*.npy"))
-        hand_paths = list(Path("dinov2_hand_embeddings").glob("*.npy"))
-        body_paths = list(Path("body_features").glob("*.npy"))
+        face_paths = list(Path("output/dinov2_face_embeddings").glob("*.npy"))
+        hand_paths = list(Path("output/dinov2_hand_embeddings").glob("*.npy"))
+        body_paths = list(Path("output/body_features").glob("*.npy"))
 
         print(
             f"Found \n* {len(face_paths)} face paths\n* {len(hand_paths)} hand\n* {len(body_paths)}body"

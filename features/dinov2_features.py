@@ -8,7 +8,6 @@ from pathlib import Path
 import argparse
 import time
 import sys
-from tqdm import tqdm
 
 # Dynamically add repo root to sys.path
 repo_root = Path(__file__).resolve().parent.parent
@@ -128,21 +127,21 @@ def main():
     parser.add_argument(
         "--face-crops-file-list",
         type=Path,
-        default=Path("pose_face_crops/pose_face_crops.list.gz"),
+        default=Path("output/pose_face_crops/pose_face_crops.list.gz"),
     )
     parser.add_argument(
         "--hand-crops-file-list",
         type=Path,
-        default=Path("pose_hand_crops/pose_hand_crops.list.gz"),
+        default=Path("output/pose_hand_crops/pose_hand_crops.list.gz"),
     )
     parser.add_argument(
         "--models-folder", type=Path, default=Path("models/SHuBERT_ckpts")
     )
     parser.add_argument(
-        "--output-folder-face", type=Path, default=Path("dinov2_face_embeddings")
+        "--output-folder-face", type=Path, default=Path("output/dinov2_face_embeddings")
     )
     parser.add_argument(
-        "--output-folder-hand", type=Path, default=Path("dinov2_hand_embeddings")
+        "--output-folder-hand", type=Path, default=Path("output/dinov2_hand_embeddings")
     )
     parser.add_argument("--write-output-list", type=bool, default=True)
 

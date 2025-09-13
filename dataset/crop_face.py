@@ -147,7 +147,7 @@ def main():
     parser.add_argument("--batch_size", type=int, default=50)
     parser.add_argument("--time_limit", type=int, default=257890)
     parser.add_argument(
-        "--files_list", type=str, default="bbox_clips/bbox_clips.list.gz"
+        "--files_list", type=str, default="output/bbox_clips/bbox_clips.list.gz"
     )
     parser.add_argument(
         "--problem_file_path", type=str, default="crop_face_problems.log"
@@ -155,10 +155,10 @@ def main():
     parser.add_argument(
         "--pose_dir",
         type=Path,
-        default="kpe_poses",
+        default="output/kpe_poses",
         help="Where to find the outputs from kpe_mediapipe.py",
     )
-    parser.add_argument("--face_dir", type=Path, default="pose_face_crops")
+    parser.add_argument("--face_dir", type=Path, default="output/pose_face_crops")
     parser.add_argument("--write_output_list", type=bool, default=True)
 
     args = parser.parse_args()

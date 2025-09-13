@@ -88,13 +88,13 @@ def main():
     parser.add_argument(
         "--files-list",
         type=Path,
-        default=Path("kpe_poses/kpe_poses.list.gz"),
+        default=Path("output/kpe_poses/kpe_poses.list.gz"),
         help="Gzipped pickle file list of pose JSONs",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("body_features"),
+        default=Path("output/body_features"),
         help="Directory to save output .npy files",
     )
     parser.add_argument("--batch-size", type=int, default=50, help="Batch size")

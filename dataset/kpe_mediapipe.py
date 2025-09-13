@@ -126,19 +126,19 @@ def main():
     parser.add_argument(
         "--files-list",
         type=Path,
-        default=Path("bbox_clips/bbox_clips.list.gz"),
+        default=Path("output/bbox_clips/bbox_clips.list.gz"),
         help="Gzipped pickle list of files.",
     )
     parser.add_argument(
         "--pose-path",
         type=Path,
-        default="kpe_poses",
+        default="output/kpe_poses",
         help="Directory to save pose JSONs.",
     )
     parser.add_argument(
         "--stats-path",
         type=Path,
-        default="kpe_stats",
+        default="output/kpe_stats",
         help="Directory to save stats JSONs.",
     )
     parser.add_argument(
