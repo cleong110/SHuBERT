@@ -93,7 +93,7 @@ def process_crop_type(
             print(f"Skipping index {idx}, only {len(batches)} batches.")
             continue
         print(
-            f"Processing batch {idx + 1}/{len(batches)} with {len(batches[idx])} files."
+            f"Processing batch {idx + 1}/{len(batches)} with {len(batches[idx])} files (Total files: {len(files)})."
         )
 
         for video_file in batches[idx]:
@@ -170,7 +170,7 @@ def main():
         files_list=args.hand_crops_file_list,
         output_dir=args.output_folder_hand,
         dino_path=hand_dino,
-        index=args.index,
+        index=args.index, 
         batch_size=args.batch_size,
         time_limit=args.time_limit,
     )

@@ -119,7 +119,7 @@ def main():
         description="Extract holistic landmarks from video batches."
     )
     parser.add_argument("--index", type=int, help="Batch index.")
-    parser.add_argument("--batch-size", type=int, default=1, help="Batch size.")
+    parser.add_argument("--batch-size", type=int, default=50, help="Batch size.")
     parser.add_argument(
         "--time-limit", type=int, default=257890, help="Time limit in seconds."
     )
@@ -188,10 +188,10 @@ def main():
         batches = [video_batches[args.index]]
 
     for i, batch in enumerate(
-        tqdm(batches, desc="Processing batches", disable=len(batches) <= 1)
+        tqdm(batches, desc=f"Processing {len(batches)} batches to poses", disable=len(batches) <= 1)
     ):
         for video_file in tqdm(
-            batch, desc=f"Processing videos in batch {i}", disable=len(batch) <= 1
+            batch, desc=f"Processing videos in batch {i}/{len(video_batches)} (--index {args.index})", disable=len(batch) <= 1
         ):
             video_file = Path(video_file)
             elapsed = time.time() - start_time
@@ -209,7 +209,7 @@ def main():
                 print(f"Skipping {video_file.name} (listed in problem log).")
                 continue
 
-            print(f"Processing {video_file.name}")
+            print(f"Processing {video_file.name} to pose")
             video_holistic(
                 video_file, args.problem_log, args.pose_path, args.stats_path
             )

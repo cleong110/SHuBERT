@@ -151,7 +151,7 @@ def main():
     batch_indices = [args.index] if args.index is not None else range(len(batches))
 
     for batch_idx in batch_indices:
-        print(f"Processing batch {batch_idx + 1}/{len(batches)}")
+        print(f"Processing batch {batch_idx + 1}/{len(batches)} ({len(files)} files)")
         batch = batches[batch_idx]
         for video_file in batch:
             if time.time() - start_time > args.time_limit:

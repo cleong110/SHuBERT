@@ -79,13 +79,32 @@ def process_batch(
         output_path = output_dir / output_filename
 
         if output_path.exists():
-            print(f"Skipping {output_path} (already exists)")
+            # print(f"Skipping {output_path} (already exists)")
             continue
 
-        features = process_sample(
-            model, face_path, left_hand_path, right_hand_path, body_posture_path
-        )
-        np.save(output_path, features)
+        try:
+            features = process_sample(
+                model, face_path, left_hand_path, right_hand_path, body_posture_path
+            )
+            np.save(output_path, features)
+        except RuntimeError as e:
+            face = np.load(face_path)
+            left_hand = np.load(left_hand_path)
+            right_hand = np.load(right_hand_path)
+            body_posture = np.load(body_posture_path)
+
+            print(
+                f"{e} on paths \n\tface ({face.shape}): {face_path}\n\tleft_hand_path ({left_hand.shape}): {left_hand_path}\n\tright_hand_path ({right_hand.shape}): {right_hand_path}\n\tbody_posture_path ({body_posture.shape}): {body_posture_path}"
+            )
+            for hand_path, hand in [
+                (left_hand_path, left_hand),
+                (right_hand_path, right_hand),
+            ]:
+                if hand.shape != face.shape:
+                    print(f"Unlinking {hand_path}")
+                    hand_path.unlink()
+
+            raise e
 
 
 def main() -> None:
@@ -115,8 +134,8 @@ def main() -> None:
     parser.add_argument(
         "--batch_size",
         type=int,
-        default=1000,
-        help="Batch size for splitting CSV list (default 1000)",
+        default=50,
+        help="Batch size for splitting CSV list (default 50)",
     )
     args = parser.parse_args()
 
@@ -128,7 +147,7 @@ def main() -> None:
         body_paths = list(Path("output/body_features").glob("*.npy"))
 
         print(
-            f"Found \n* {len(face_paths)} face paths\n* {len(hand_paths)} hand\n* {len(body_paths)}body"
+            f"Found \n* {len(face_paths)} face paths\n* {len(hand_paths)} hand\n* {len(body_paths)} body"
         )
 
         # Index by video stem (strip _hand1/_hand2 and extension)
@@ -184,6 +203,9 @@ def main() -> None:
         for idx, batch in tqdm(enumerate(batches), desc="Processing batches"):
             print(f"Batch {idx + 1}/{len(batches)} ({len(batch)} samples)")
             process_batch(batch, model, args.output_dir)
+
+    output_dir_files = list(args.output_dir.glob("*.npy"))
+    print(f"Output dir has {len(output_dir_files)}")
 
 
 if __name__ == "__main__":
